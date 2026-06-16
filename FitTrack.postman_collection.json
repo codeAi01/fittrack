@@ -1,0 +1,248 @@
+{
+	"info": {
+		"_postman_id": "4b6c3847-f7be-4db5-b82b-df55e975a004",
+		"name": "FitTrack API Collection",
+		"description": "API requests for the FitTrack fitness profile, NLP food logger, and nearby place search engine.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Profile Setup",
+			"item": [
+				{
+					"name": "Get User Profile",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"profile"
+							]
+						},
+						"description": "Fetch the user's fitness profile including current stats, age, BMR metrics, and calculated TDEE."
+					},
+					"response": []
+				},
+				{
+					"name": "Update User Profile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"age\": 29,\n    \"gender\": \"male\",\n    \"weight\": 78.5,\n    \"height\": 180.0,\n    \"activity_level\": \"active\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"profile"
+							]
+						},
+						"description": "Update fitness statistics and recalculate daily target calories budget using Mifflin-St Jeor formula."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Calorie Intake Tracker",
+			"item": [
+				{
+					"name": "Log Food NLP",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"I ate 2 eggs, an apple and a slice of bread for breakfast\",\n    \"date_str\": \"2026-06-16\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/calorie/log-text",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"calorie",
+								"log-text"
+							]
+						},
+						"description": "Use Natural Language Processing to parse a food log sentence, extract items, quantities, and log total calories."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Food History",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/calorie/history?date_str=2026-06-16",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"calorie",
+								"history"
+							],
+							"query": [
+								{
+									"key": "date_str",
+									"value": "2026-06-16",
+									"description": "Date to retrieve food history (YYYY-MM-DD)"
+								}
+							]
+						},
+						"description": "Fetch logged meals and aggregate energy consumption for a specific date."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Meal Log",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/calorie/history/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"calorie",
+								"history",
+								"1"
+							]
+						},
+						"description": "Delete a food log entry from the history table using its ID."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Place Suggestions Engine",
+			"item": [
+				{
+					"name": "Search Nearby Places (Filtered)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/places/search?latitude=37.7749&longitude=-122.4194&budget=15&healthiness=healthy",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"places",
+								"search"
+							],
+							"query": [
+								{
+									"key": "latitude",
+									"value": "37.7749"
+								},
+								{
+									"key": "longitude",
+									"value": "-122.4194"
+								},
+								{
+									"key": "budget",
+									"value": "15",
+									"description": "Maximum item price limit"
+								},
+								{
+									"key": "healthiness",
+									"value": "healthy",
+									"description": "healthy, unhealthy, or both"
+								}
+							]
+						},
+						"description": "Query database for nearby food joints, calculating distance from coordinates, and filtering options by budget limit and health preferences."
+					},
+					"response": []
+				},
+				{
+					"name": "Query Places NLP",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"cheap healthy salad under 15 in Westside\",\n    \"latitude\": 37.7749,\n    \"longitude\": -122.4194\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/places/query",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"places",
+								"query"
+							]
+						},
+						"description": "Scan and filter nearby restaurants using a natural language query sentence."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
