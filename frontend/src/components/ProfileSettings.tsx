@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Activity, Settings } from 'lucide-react';
+import { User, Settings } from 'lucide-react';
 
 export interface UserProfile {
   id: number;

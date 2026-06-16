@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, Calendar, Sparkles } from 'lucide-react';
+import { Trash2, Calendar, Sparkles } from 'lucide-react';
 import { UserProfile } from './ProfileSettings';
 
 interface FoodHistoryItem {

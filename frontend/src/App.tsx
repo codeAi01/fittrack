@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Activity, Dumbbell } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Dumbbell } from 'lucide-react';
 import { ProfileSettings, UserProfile } from './components/ProfileSettings';
 import { CalorieTracker } from './components/CalorieTracker';
 import { MapExplorer } from './components/MapExplorer';

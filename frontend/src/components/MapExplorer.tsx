@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import { MapPin, Search, DollarSign, Heart, Sparkles, Filter, Navigation } from 'lucide-react';
+import { Sparkles, Filter, Navigation } from 'lucide-react';
 
 // Leaflet assets imports are bypassed using our beautiful custom inline L.divIcon loaders
 
